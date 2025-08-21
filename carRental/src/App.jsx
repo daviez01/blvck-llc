@@ -13,7 +13,7 @@ const App = () => {
 
   return (
     <>
-      { !isOwnerPath && < Navbar setShowLogin={setShowLogin}/> }
+      {!isOwnerPath && <Navbar setShowLogin={setShowLogin}/>}
     
     <Routes>
       <Route path="/" element={<Home />} />
