@@ -2,9 +2,11 @@ import React, { useEffect, useState } from 'react'
 import { assets, dummyMyBookingsData } from '../assets/assets'
 import Title from '../components/Title'
 
+
 const MyBookings = () => {
 
   const [bookings, setBookings] = useState([])
+  const currency = import.meta.env.VITE_CURRENCY;
 
   const fetchMyBookings = async () => {
     // fetch bookings from backend
@@ -52,12 +54,21 @@ const MyBookings = () => {
                   <p>{booking.car.location}</p>
                 </div>
               </div>
+              <div className='flex item-start gap-2 mt-3'>
+                <img src={assets.location_icon_colored} alt="" className='w-4 h-4 mt-1'/>
+                <div>
+                  <p className='text-gray-500'>Return Location</p>
+                  <p>{booking.car.location}</p>
+                </div>
+              </div>
             </div>
             {/* price details */}
-            <div className='md:col-span-1'>
-              <p className='text-gray-500'>Total Price</p>
-              <p className='text-2xl font-semibold mt-1'>{import.meta.env.VITE_CURRENCY}{booking.totalPrice}</p>
-              <button className='mt-6 w-full bg-red-600 hover:bg-red-700 text-white py-2 rounded transition-all'>Cancel Booking</button>
+            <div className='md:col-span-1 flex flex-col justify-between gap-6'>
+              <div className='text-sm text-gray-500 text-right'>
+                <p>Total Price</p>
+                <h1 className='text-2xl font-semibold text-primary'>{currency}{booking.price}</h1>
+                <p>Booked on {booking.createdAt.split('T')[0]}</p>
+              </div>
             </div>
           </div>
         ))}
