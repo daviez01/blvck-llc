@@ -108,6 +108,30 @@ const AddCar = () => {
               onChange={e=> setCar({...car, seatingCapacity: e.target.value})} required/>
             </div>
           </div>
+
+          {/* car location */}
+          <div className='flex flex-col w-full'>
+            <label htmlFor="location" className='mb-1'>Location</label>
+              <select onChange={e=> setCar({...car, location: e.target.value})} value={car.location} id="location" className='border border-borderColor rounded-md px-3 py-2 mt-1 outline-none' required>
+                <option value="">Select your location</option>
+                <option value="victoria-island">Victoria Island</option>
+                <option value="lekki">Lekki</option>
+                <option value="Ikeja">Ikeja</option>
+                <option value="Abuja">Abuja</option>
+              </select>
+          </div>
+          {/* car description */}
+            <div className='flex flex-col w-full'>
+              <label htmlFor="description" className='mb-1'>Description</label>
+              <textarea rows={5} id='description' className='border border-borderColor rounded-md px-3 py-2 outline-none' 
+              value={car.description} placeholder='e.g A well maintained car with low mileage...'
+              onChange={e=> setCar({...car, description: e.target.value})} required></textarea>
+            </div>
+
+            <button className='flex items-center gap-2 px-4 py-2.5 mt-4 bg-primary text-white rounded-md font-medium w-max cursor-pointer' type='submit'>
+              <img src={assets.tick_icon} alt="" />
+              List Your Car
+            </button>
       </form>
     </div>
   )
