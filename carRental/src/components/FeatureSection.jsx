@@ -8,7 +8,7 @@ const FeatureSection = () => {
 
     const navigate = useNavigate()
   return (
-    <div>
+    <div className='flex flex-col items-center py-24 px-6 md:px-16 lg:px-24 xl:px-32'>
         <div>
             <Title title = 'Featured Vehicles' subTitle='Explore selection of premium vehicles available for your next adventure.'/>
         </div>

@@ -9,27 +9,27 @@ const Navbar = ({setShowLogin}) => {
     const navigate = useNavigate()
 
   return (
-    <div className=''>
+    <div className={`flex items-center justify-between px-6 md:px-16 lg:px-24 xl:px-32 py-4 text-gray-600 border-b border-borderColor relative transition-all ${location.pathname === "/" && "bg-light" }`}>
         <Link to="/" >
             <img src={assets.logo } alt="logo" className='h-8'/>
         </Link>
 
-        <div className={`max-sm:fixed max-sm:h-screen max-sm:w-full max-sm:top-16 max-sm:border-t border-bordercolor right-0 flex flex-col sm:flex-row items-start smitems-center gap-4 sm:gap-8 max-sm:p-4 transition-all duration-300 z-50 ${location.pathname === "/" ? "bg-light" : "bg-white"} ${open ? "max-sm:translate-x-0" : "max-sm:translate-x-full"}`}>
+        <div className={`max-sm:fixed max-sm:h-screen max-sm:w-full max-sm:top-16 max-sm:border-t border-bordercolor right-0 flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-8 max-sm:p-4 transition-all duration-300 z-50 ${location.pathname === "/" ? "bg-light" : "bg-white"} ${open ? "max-sm:translate-x-0" : "max-sm:translate-x-full"}`}>
             {/* mapping throught the menuLinks array to create links */}
             {menuLinks.map((link, index) => (
                 <Link to={link.path} key={index}> 
                   {link.name}  
                 </Link>
-            ))};
+            ))}
 
-            <div>
-                <input type="text" placeholder='search cars'/>
+            <div className='hidden lg:flex items-center text--sm gap-2 border border-borderColor max-w-56 rounded-full px-3'>
+                <input type="text" placeholder='search cars' className='py-1.5 w-full bg-transparent outline-none placeholder-gray-500'/>
                 <img src={assets.search_icon} alt="search icon" />
             </div>
 
-            <div>
+            <div className='flex max-sm:flex-col sm:items-center items-start gap-6'>
                 <button onClick={()=> navigate('/owner')} className='cursor-pointer'>Dashboard</button>
-                <button onClick={()=> setShowLogin(true)} className='cursor-pointer'>Login</button>
+                <button onClick={()=> setShowLogin(true)} className='cursor-pointer px-8 py-2 bg-primary hover:bg-primary-dull transition-all text-white rounded-lg'>Login</button>
             </div>
 
         </div>
